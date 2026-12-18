@@ -1,17 +1,399 @@
-<html>
-  <head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="https://vigneshkamalasekar.github.io/demowebsite/wingify_static.js"></script> 	
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northfield Trust Bank (Demo)</title>
+<style>
+  :root {
+    --navy: #0f2a47;
+    --navy-2: #1b3f66;
+    --teal: #1f9e8f;
+    --gold: #e0b252;
+    --bg: #f5f7fa;
+    --text: #1d2733;
+    --muted: #5b6b7c;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1100px, 92%); margin: 0 auto; }
 
-    <!-- Start Wingify SmartCode --> 
-<script src="https://edge.wingify.net/tag/1252404.js"></script> 
-<!-- End Wingify SmartCode -->
-    
-  </head>
-  <body>
-<a href="https://vigneshkamalasekar.wingified.com/wptest/">Link to WP site</a>
-    
-<h1>Form 1</h1>
-<h1>Form 2</h1>    
-    Hello World 123!
+  /* Header */
+  header {
+    background: var(--navy);
+    color: #fff;
+    position: sticky; top: 0; z-index: 10;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .logo { font-weight: 700; font-size: 1.3rem; letter-spacing: .5px; display: flex; align-items: center; gap: 10px; }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--teal), var(--gold));
+    display: grid; place-items: center; font-weight: 800; color: var(--navy);
+  }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav a { opacity: .85; transition: opacity .2s; }
+  nav a:hover { opacity: 1; }
+  .menu-btn { display: none; background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; }
 
-  </body>
+  /* Slideshow */
+  .slideshow { position: relative; height: 460px; overflow: hidden; }
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center;
+    opacity: 0; transition: opacity .8s ease;
+    color: #fff;
+  }
+  .slide.active { opacity: 1; z-index: 1; }
+  .slide:nth-child(1) { background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 55%, var(--teal) 100%); }
+  .slide:nth-child(2) { background: linear-gradient(120deg, #123d3a 0%, var(--teal) 70%, #6fd1c3 100%); }
+  .slide:nth-child(3) { background: linear-gradient(120deg, #2b1f47 0%, #4a3a7a 55%, var(--gold) 120%); }
+  .slide-content { max-width: 560px; }
+  .slide-icon { font-size: 3rem; margin-bottom: 10px; }
+  .slide h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 14px; }
+  .slide p { font-size: 1.1rem; opacity: .9; margin-bottom: 24px; }
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 999px;
+    background: var(--gold); color: var(--navy); font-weight: 700;
+    border: 0; cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+  .slide-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    background: rgba(255,255,255,.18); color: #fff; border: 0;
+    width: 44px; height: 44px; border-radius: 50%; font-size: 1.4rem; cursor: pointer;
+    transition: background .2s;
+  }
+  .slide-arrow:hover { background: rgba(255,255,255,.35); }
+  .prev { left: 20px; } .next { right: 20px; }
+  .dots { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 2; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.45); border: 0; cursor: pointer; }
+  .dot.active { background: #fff; }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  .section-title { text-align: center; margin-bottom: 44px; }
+  .section-title h2 { font-size: 2rem; color: var(--navy); }
+  .section-title p { color: var(--muted); }
+
+  /* Services */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+  .card {
+    background: #fff; border-radius: var(--radius); padding: 28px;
+    box-shadow: 0 4px 18px rgba(15,42,71,.07); transition: transform .2s;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card .icon { font-size: 2rem; margin-bottom: 12px; }
+  .card h3 { color: var(--navy); margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  /* Testimonials */
+  .testimonials { background: #fff; }
+  .t-wrap { position: relative; max-width: 720px; margin: 0 auto; text-align: center; min-height: 230px; }
+  .testimonial { display: none; animation: fade .6s ease; }
+  .testimonial.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .stars { color: var(--gold); font-size: 1.3rem; margin-bottom: 12px; }
+  .quote { font-size: 1.2rem; font-style: italic; color: var(--text); margin-bottom: 20px; }
+  .author { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: grid; place-items: center; color: #fff; font-weight: 700;
+  }
+  .author strong { display: block; color: var(--navy); }
+  .author span { color: var(--muted); font-size: .9rem; }
+  .t-controls { display: flex; justify-content: center; gap: 10px; margin-top: 26px; }
+  .t-controls .dot { background: #cdd5de; }
+  .t-controls .dot.active { background: var(--teal); }
+  .demo-note { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 18px; }
+
+  /* Form */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: start; }
+  .contact-info h3 { color: var(--navy); font-size: 1.5rem; margin-bottom: 12px; }
+  .contact-info p { color: var(--muted); margin-bottom: 18px; }
+  .contact-info li { list-style: none; margin-bottom: 10px; }
+  form {
+    background: #fff; padding: 32px; border-radius: var(--radius);
+    box-shadow: 0 4px 18px rgba(15,42,71,.07);
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { margin-bottom: 18px; }
+  label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; color: var(--navy); }
+  input, select, textarea {
+    width: 100%; padding: 11px 14px; border: 1.5px solid #d3dbe4; border-radius: 8px;
+    font: inherit; background: #fbfcfd; transition: border-color .2s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); background: #fff; }
+  textarea { resize: vertical; min-height: 100px; }
+  .error { color: #c0392b; font-size: .8rem; margin-top: 4px; display: none; }
+  .field.invalid input, .field.invalid select { border-color: #c0392b; }
+  .field.invalid .error { display: block; }
+  .checkbox { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--muted); }
+  .checkbox input { width: auto; margin-top: 4px; }
+  form .btn { width: 100%; background: var(--navy); color: #fff; margin-top: 8px; }
+  .success {
+    display: none; background: #e8f7f4; border: 1px solid var(--teal); color: #146b61;
+    padding: 14px; border-radius: 8px; margin-top: 16px; text-align: center;
+  }
+
+  footer { background: var(--navy); color: rgba(255,255,255,.75); padding: 30px 0; text-align: center; font-size: .9rem; }
+
+  @media (max-width: 800px) {
+    nav ul {
+      display: none; position: absolute; top: 66px; left: 0; right: 0;
+      background: var(--navy); flex-direction: column; padding: 16px 4%; gap: 14px;
+    }
+    nav ul.open { display: flex; }
+    .menu-btn { display: block; }
+    .contact-grid, .row { grid-template-columns: 1fr; }
+    .slideshow { height: 420px; }
+    .slide-content { padding: 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo"><div class="logo-mark">N</div>Northfield Trust</a>
+    <nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <ul id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Slideshow -->
+<section class="slideshow" id="home" style="padding:0">
+  <div class="slide active">
+    <div class="container slide-content">
+      <div class="slide-icon">🏦</div>
+      <h1>Banking that works as hard as you do</h1>
+      <p>Zero-fee checking, instant transfers and 24/7 support, all in one place.</p>
+      <a href="#contact" class="btn">Get Started</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="container slide-content">
+      <div class="slide-icon">📈</div>
+      <h1>Grow your savings at 4.25% APY</h1>
+      <p>High-yield savings with no minimum balance and no monthly fees.</p>
+      <a href="#services" class="btn">Explore Savings</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="container slide-content">
+      <div class="slide-icon">🏠</div>
+      <h1>Home loans made simple</h1>
+      <p>Competitive rates, quick pre-approval and a dedicated loan advisor.</p>
+      <a href="#contact" class="btn">Talk to an Advisor</a>
+    </div>
+  </div>
+
+  <button class="slide-arrow prev" aria-label="Previous slide">‹</button>
+  <button class="slide-arrow next" aria-label="Next slide">›</button>
+  <div class="dots" id="slideDots"></div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Everything you need to manage, save and grow your money.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="icon">💳</div><h3>Checking Accounts</h3><p>No monthly fees, free debit card and fee-free access at thousands of ATMs.</p></div>
+      <div class="card"><div class="icon">💰</div><h3>Savings</h3><p>High-yield savings and certificates of deposit to help your money grow.</p></div>
+      <div class="card"><div class="icon">🏡</div><h3>Loans & Mortgages</h3><p>Personal, auto and home loans with clear terms and fast decisions.</p></div>
+      <div class="card"><div class="icon">📊</div><h3>Investments</h3><p>Retirement planning and managed portfolios guided by expert advisors.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-title">
+      <h2>What Our Customers Say</h2>
+      <p>Trusted by families and businesses across the region.</p>
+    </div>
+    <div class="t-wrap">
+      <div class="testimonial active">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Opening an account took less than ten minutes, and the mobile app makes everyday banking effortless."</p>
+        <div class="author"><div class="avatar" style="background:#1f9e8f">SM</div><div><strong>Sarah M.</strong><span>Personal Banking Customer</span></div></div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Our loan advisor walked us through every step of buying our first home. We never felt lost."</p>
+        <div class="author"><div class="avatar" style="background:#4a3a7a">DR</div><div><strong>David & Rosa K.</strong><span>Mortgage Customers</span></div></div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★☆</div>
+        <p class="quote">"The business account tools save me hours each month on payroll and invoicing."</p>
+        <div class="author"><div class="avatar" style="background:#e0b252;color:#0f2a47">JT</div><div><strong>James T.</strong><span>Small Business Owner</span></div></div>
+      </div>
+    </div>
+    <div class="t-controls" id="tDots"></div>
+    <p class="demo-note">Sample testimonials for demonstration purposes.</p>
+  </div>
+</section>
+
+<!-- Contact Form -->
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <h3>Request a Callback</h3>
+      <p>Interested in an account or loan? Leave your details and a banking specialist will reach out within one business day.</p>
+      <ul>
+        <li>📞 1-800-000-0000</li>
+        <li>✉️ hello@northfieldtrust.example</li>
+        <li>🕒 Mon–Fri, 8am – 6pm</li>
+      </ul>
+      <p style="margin-top:18px;font-size:.85rem">🔒 We will never ask for your password or PIN.</p>
+    </div>
+
+    <form id="contactForm" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Jane Doe">
+          <div class="error">Please enter your name.</div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="jane@example.com">
+          <div class="error">Please enter a valid email.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="(555) 123-4567">
+          <div class="error">Please enter a valid phone number.</div>
+        </div>
+        <div class="field">
+          <label for="service">Interested In</label>
+          <select id="service">
+            <option value="">Select a service</option>
+            <option>Checking Account</option>
+            <option>Savings Account</option>
+            <option>Personal Loan</option>
+            <option>Mortgage</option>
+            <option>Investments</option>
+          </select>
+          <div class="error">Please choose a service.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Message (optional)</label>
+        <textarea id="message" placeholder="Tell us how we can help..."></textarea>
+      </div>
+      <div class="field">
+        <label class="checkbox"><input type="checkbox" id="consent"> I agree to be contacted about my enquiry.</label>
+        <div class="error">Please give consent so we can contact you.</div>
+      </div>
+      <button type="submit" class="btn">Request Callback</button>
+      <div class="success" id="success">✅ Thank you! A specialist will contact you soon.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 Northfield Trust Bank. Fictional demo website, not a real financial institution.
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Generic rotator used by slideshow and testimonials
+  function makeRotator(items, dotsContainer, interval) {
+    let index = 0, timer;
+    const dots = [...items].map((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Go to item ' + (i + 1));
+      d.addEventListener('click', () => { show(i); restart(); });
+      dotsContainer.appendChild(d);
+      return d;
+    });
+    function show(i) {
+      items[index].classList.remove('active');
+      dots[index].classList.remove('active');
+      index = (i + items.length) % items.length;
+      items[index].classList.add('active');
+      dots[index].classList.add('active');
+    }
+    function restart() { clearInterval(timer); timer = setInterval(() => show(index + 1), interval); }
+    restart();
+    return { next: () => { show(index + 1); restart(); }, prev: () => { show(index - 1); restart(); }, stop: () => clearInterval(timer), restart };
+  }
+
+  // Slideshow
+  const slideshowEl = document.querySelector('.slideshow');
+  const slider = makeRotator(document.querySelectorAll('.slide'), document.getElementById('slideDots'), 5000);
+  document.querySelector('.next').addEventListener('click', slider.next);
+  document.querySelector('.prev').addEventListener('click', slider.prev);
+  slideshowEl.addEventListener('mouseenter', slider.stop);
+  slideshowEl.addEventListener('mouseleave', slider.restart);
+
+  // Testimonials
+  makeRotator(document.querySelectorAll('.testimonial'), document.getElementById('tDots'), 6000);
+
+  // Form validation
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('success');
+  const rules = {
+    name: v => v.trim().length >= 2,
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+    phone: v => v.replace(/\D/g, '').length >= 7,
+    service: v => v !== ''
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    for (const id in rules) {
+      const input = document.getElementById(id);
+      const valid = rules[id](input.value);
+      input.closest('.field').classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
+    }
+    const consent = document.getElementById('consent');
+    consent.closest('.field').classList.toggle('invalid', !consent.checked);
+    if (!consent.checked) ok = false;
+
+    if (ok) {
+      success.style.display = 'block';
+      form.reset();
+      setTimeout(() => success.style.display = 'none', 5000);
+    }
+  });
+
+  form.querySelectorAll('input, select').forEach(el =>
+    el.addEventListener('input', () => el.closest('.field').classList.remove('invalid'))
+  );
+</script>
+</body>
 </html>
